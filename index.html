@@ -1,0 +1,36 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Delius&display=swap" rel="stylesheet">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<p id="countdown"></p>
+
+<script>
+  var countdowndate = new Date("January 1, 2026 00:00:00").getTime();
+  var x = setInterval(function() {
+    var now = new Date().getTime();
+    var howlong = countdowndate - now;
+    var days = Math.round(Math.floor(howlong / (1000 * 60 * 60 * 24)));
+    var hours = Math.round(Math.floor(howlong % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var minutes = Math.round(Math.floor(howlong % (1000 * 60 * 60)) / (1000 * 60));
+    var seconds = Math.round(Math.floor(howlong % (1000 * 60)) / (1000));
+    document.getElementById("countdown").innerHTML = days + " Days, " + hours + " Hours, " + minutes + " Minutes and " + seconds + " Seconds left to 2026!";
+    
+    if (howlong < 11000) {
+        document.getElementById("countdown").style.fontSize = "150px";
+       
+       document.getElementById("countdown").innerHTML = seconds;
+       
+       document.getElementById("countdown").style.color = "navy";
+    }
+    
+    if (howlong <= 0) {
+      clearInterval(x);
+    document.getElementById("countdown").innerHTML = "HAPPY NEW YEAR!";
+      document.getElementById("countdown").style.color = "#2D2926";
+      
+     
+      }
+  }, 1000)
+</script>
